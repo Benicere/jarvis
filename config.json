@@ -1,0 +1,32 @@
+{
+  "nombre": "Jarvis",
+  "como_llamarte": "",
+  "modelo": "huihui_ai/qwen3-abliterated:8b-v2-q4_K_M",
+  "modelo_vision": "qwen3.5:9b",
+  "ollama_url": "http://127.0.0.1:11434",
+  "pensar": false,
+  "voz": {
+    "activa": true,
+    "motor": "edge",
+    "edge_voz": "es-MX-JorgeNeural",
+    "tono": "-10Hz",
+    "velocidad": 0.94,
+    "efecto_ia": true,
+    "piper_modelo": "voces/es_MX-ald-medium.onnx"
+  },
+  "oido": {
+    "activo": true,
+    "palabra_clave": "jarvis",
+    "microfono": "",
+    "whisper_modelo": "small",
+    "dispositivo": "cpu",
+    "umbral": 0.01,
+    "silencio_fin": 0.8,
+    "ventana_seguimiento": 8
+  },
+  "carpeta_trabajo": "",
+  "confirmar_ediciones": true,
+  "carpetas_busqueda": [
+    "~"
+  ]
+}

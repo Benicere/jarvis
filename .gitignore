@@ -1,0 +1,10 @@
+# Entorno y caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Datos locales: memoria, log y perfil del navegador de la ventana
+datos/
+
+# Voces de Piper (las baja instalar.ps1)
+voces/

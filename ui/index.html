@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b10">
+<title>Jarvis</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/hud.css">
+</head>
+<body>
+<div class="app" id="app" data-estado="iniciando" data-vista="llamada">
+
+  <aside class="lateral" aria-label="Canales">
+    <header class="marca">
+      <span class="marca-nombre">Jarvis</span>
+      <span class="marca-modelo" id="modelo">Conectando…</span>
+    </header>
+
+    <nav class="canales">
+      <button class="canal" id="canal-llamada" type="button">
+        <span data-icono="altavoz"></span><span>Llamada</span>
+      </button>
+      <ul class="participantes" id="participantes">
+        <li><span class="mini-reactor" aria-hidden="true"></span><span class="nombre-jarvis">Jarvis</span></li>
+        <li><span class="mini-avatar" data-inicial></span><span data-usuario>Vos</span><span class="mini-mudo" data-icono="mic-off"></span></li>
+      </ul>
+      <button class="canal" id="canal-archivos" type="button">
+        <span data-icono="carpeta"></span><span>Archivos</span>
+      </button>
+      <button class="canal" id="canal-chat" type="button">
+        <span data-icono="chat"></span><span>Chat</span>
+      </button>
+    </nav>
+
+    <section class="panel-lista">
+      <h2>Recordatorios</h2>
+      <ul class="lista" id="recordatorios"></ul>
+      <p class="vacio" id="recordatorios-vacio">Pedile «recordame en 10 minutos…» y aparecen acá.</p>
+    </section>
+
+    <section class="panel-lista">
+      <h2>Lo que sé de vos</h2>
+      <ul class="lista" id="memoria"></ul>
+      <p class="vacio" id="memoria-vacio">Decile «acordate de que…» y lo guarda.</p>
+    </section>
+
+    <section class="conexion" aria-label="Llamada conectada">
+      <div class="conexion-texto">
+        <strong>Llamada conectada</strong>
+        <button type="button" class="conexion-volver" id="conexion-volver" title="Ver la llamada">Con Jarvis</button>
+      </div>
+      <button class="icono" type="button" data-accion="pantalla" title="Compartir pantalla"><span data-icono="pantalla"></span></button>
+      <button class="icono colgar-chico" type="button" data-accion="colgar" title="Salir de la llamada"><span data-icono="colgar"></span></button>
+    </section>
+
+    <footer class="usuario">
+      <span class="mini-avatar grande" data-inicial></span>
+      <div class="usuario-texto">
+        <strong data-usuario>Vos</strong>
+        <span id="estado-usuario">Fuera de la llamada</span>
+      </div>
+      <button class="icono" type="button" data-accion="mic" title="Silenciar micrófono"><span data-icono="mic"></span></button>
+      <button class="icono" type="button" data-accion="sordo" title="Ensordecer: Jarvis no habla"><span data-icono="auriculares"></span></button>
+      <button class="icono" type="button" id="btn-ajustes" title="Ajustes de voz"><span data-icono="ajustes"></span></button>
+    </footer>
+  </aside>
+
+  <main class="escenario">
+    <header class="escenario-barra">
+      <span data-icono="altavoz" class="escenario-icono" id="icono-vista"></span>
+      <h1 id="titulo-vista">Llamada con Jarvis</h1>
+      <span class="estado" id="estado"><span class="estado-punto"></span><span id="estado-texto">Iniciando sistemas</span></span>
+      <button class="icono" type="button" id="btn-chat" title="Mostrar u ocultar el chat"><span data-icono="chat"></span></button>
+    </header>
+
+    <div class="vista vista-llamada">
+    <div class="escena" id="escena">
+      <section class="compartida" id="compartida">
+        <video id="video" autoplay muted playsinline></video>
+        <p class="compartida-nota"><span data-icono="ojo"></span>Jarvis ve esta pantalla cuando le hablás o le escribís.</p>
+      </section>
+
+      <div class="mosaicos">
+        <article class="mosaico mosaico-jarvis" id="mosaico-jarvis">
+          <canvas id="reactor" aria-label="Jarvis"></canvas>
+          <span class="mosaico-nombre">Jarvis</span>
+        </article>
+        <article class="mosaico mosaico-vos" id="mosaico-vos">
+          <span class="avatar-vos" data-inicial></span>
+          <span class="mosaico-nombre"><span class="mudo" data-icono="mic-off"></span><span data-usuario>Vos</span></span>
+        </article>
+      </div>
+
+      <div class="invitacion" id="invitacion">
+        <p>Unite a la llamada para hablarle con el micrófono y mostrarle tu pantalla. Por chat te contesta siempre.</p>
+        <button class="boton-unirse" type="button" id="btn-unirse"><span data-icono="telefono"></span>Unirse a la llamada</button>
+      </div>
+    </div>
+
+    <div class="controles" id="controles">
+      <button class="control" type="button" data-accion="mic" title="Silenciar micrófono"><span data-icono="mic"></span></button>
+      <button class="control" type="button" data-accion="pantalla" title="Compartir pantalla"><span data-icono="pantalla"></span></button>
+      <button class="control" type="button" data-accion="sordo" title="Ensordecer: Jarvis no habla"><span data-icono="auriculares"></span></button>
+      <button class="control colgar" type="button" data-accion="colgar" title="Salir de la llamada"><span data-icono="colgar"></span></button>
+    </div>
+    </div>
+
+    <div class="vista vista-archivos">
+      <aside class="explorador" aria-label="Explorador">
+        <header class="explorador-barra">
+          <span class="explorador-nombre" id="espacio-nombre"></span>
+          <button class="icono" type="button" id="btn-carpeta" title="Abrir otra carpeta"><span data-icono="carpeta-abrir"></span></button>
+        </header>
+        <ul class="arbol" id="arbol"></ul>
+      </aside>
+      <section class="editor" aria-label="Archivo abierto">
+        <header class="editor-barra">
+          <span class="editor-ruta" id="editor-ruta">Ningún archivo abierto</span>
+          <span class="editor-estado" id="editor-estado"></span>
+          <button class="boton-texto" type="button" id="btn-vscode" title="Abrir este archivo en Visual Studio Code"><span data-icono="codigo"></span>Abrir en VS Code</button>
+        </header>
+        <div class="codigo-vista" id="codigo">
+          <p class="editor-vacio">Elegí un archivo a la izquierda, o pedile a Jarvis que lea o edite uno: lo vas a ver acá mientras trabaja. Si lo cambiás en VS Code, se actualiza solo.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="chat" id="chat" aria-label="Chat">
+    <header class="chat-barra">
+      <h2><span data-icono="chat"></span>Chat</h2>
+      <button class="boton-texto" type="button" id="btn-nuevo" title="Jarvis olvida esta charla; lo que guardó de vos queda">Nueva charla</button>
+    </header>
+    <ol class="mensajes" id="mensajes" aria-live="polite"></ol>
+    <form class="redactar" id="redactar">
+      <textarea id="entrada" rows="1" placeholder="Escribile a Jarvis" aria-label="Mensaje para Jarvis"></textarea>
+      <button class="icono enviar" type="submit" title="Enviar"><span data-icono="enviar"></span></button>
+    </form>
+  </aside>
+
+  <p class="desconectado" id="desconectado" hidden>Se perdió la conexión con Jarvis. Si lo cerraste, abrilo de nuevo desde el escritorio.</p>
+</div>
+
+<dialog class="ajustes" id="ajustes">
+  <form method="dialog">
+    <h2>Ajustes de voz</h2>
+    <label for="sel-microfono">Micrófono</label>
+    <select id="sel-microfono"></select>
+    <div class="medidor" aria-hidden="true"><span id="medidor"></span></div>
+    <p class="ayuda" id="ayuda-medidor">Unite a la llamada y hablá para ver el nivel.</p>
+    <p class="ayuda" id="ayuda-modelos"></p>
+    <button class="boton-unirse" value="listo">Listo</button>
+  </form>
+</dialog>
+
+<script src="/vendor/highlight.min.js"></script>
+<script src="/hud.js"></script>
+</body>
+</html>
