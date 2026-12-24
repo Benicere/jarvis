@@ -107,3 +107,7 @@ La [guía de pruebas](tests/README.md) explica cómo verificar las ediciones y l
 - La comprobación previa al guardado no bloquea otros editores. Todavía puede haber una escritura simultánea en el breve intervalo entre comparar y escribir.
 - En la GPU de 8 GB entra un solo modelo a la vez. Al empezar a compartir pantalla, Jarvis cambia al modelo con visión: la primera respuesta tarda unos 30 s y las siguientes unos 5 s. Al dejar de compartir vuelve al modelo de siempre.
 - En la llamada escucha todo lo que se dice cerca del micrófono. Si hay otra gente hablando o la tele prendida, silencialo.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).

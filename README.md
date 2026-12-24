@@ -85,3 +85,7 @@ microphone.
 
 Saira font (SIL Open Font License, `ui/fuentes/OFL.txt`) · highlight.js 11.9 (BSD-3-Clause, header
 in `ui/vendor/highlight.min.js`).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
