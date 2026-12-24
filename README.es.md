@@ -1,9 +1,15 @@
-# Jarvis
+# Jarvis · asistente de voz para Windows
 
-> **Para:** quien usa Jarvis · **Clase:** VIVO · **Revisado:** 19/12/2026
-> **Responde:** qué hace Jarvis, cómo se abre, cómo se usa y cómo se configura.
+[Ver demo de 30 segundos](https://github.com/Benicere/jarvis/raw/refs/heads/main/docs/demo.mp4) · [English](README.md) · [![CI](https://github.com/Benicere/jarvis/actions/workflows/ci.yml/badge.svg)](https://github.com/Benicere/jarvis/actions/workflows/ci.yml)
 
-Asistente personal que corre en tu PC, con una ventana estilo Discord: una llamada en la que le hablás con el micrófono y le mostrás tu pantalla, y un chat para escribirle.
+¿Un pedido de $50.000 exactos tiene envío gratis? Jarvis marca la condición en el
+editor y te muestra el cambio de `>` a `>=` en el chat. Podés aceptarlo o rechazarlo.
+Antes de escribir, comprueba que el archivo siga igual que cuando lo revisaste.
+
+[![Cambio propuesto y botones para aceptarlo o rechazarlo](docs/preview.png)](docs/demo.mp4)
+
+*Grabación sin audio de la interfaz real. Las respuestas y el archivo son de ejemplo.
+Durante la grabación no se ejecutó el modelo ni se modificó un archivo real.*
 
 - **Cerebro:** un modelo local de Ollama. Mientras compartís pantalla responde otro modelo, con visión.
 - **Oído:** Whisper, offline.

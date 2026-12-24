@@ -1,11 +1,18 @@
-# Jarvis — local voice assistant for Windows
+# Jarvis · a Windows assistant that shows its edits
 
-> **Status:** personal tool, used daily · Reviewed: 24/12/2026 · 🇪🇸 [Español](README.es.md)
+[Watch the 30-second demo](https://github.com/Benicere/jarvis/raw/refs/heads/main/docs/demo.mp4) · [Español](README.es.md) · [![CI](https://github.com/Benicere/jarvis/actions/workflows/ci.yml/badge.svg)](https://github.com/Benicere/jarvis/actions/workflows/ci.yml)
 
-A personal assistant that runs on my PC with a **local LLM** (Ollama). It opens a Discord-style
-window: a "call" where I talk to it through the microphone and can share my screen, a chat, and a
-VS Code-like file panel where I watch it read and edit files. The interface, voice commands and
-code are in Spanish.
+I asked Jarvis to fix a shipping threshold. The editor highlights the exact line,
+the chat proposes a one-character change and I get to accept or reject it.
+Before writing, Jarvis checks that the file on disk still matches what I reviewed.
+
+[![Editor showing the proposed change and approval controls](docs/preview.png)](docs/demo.mp4)
+
+*Silent recording of the real interface with scripted responses and a sample file.
+It illustrates the review flow. No model or file write ran during the recording.*
+
+Jarvis runs a local Ollama model, accepts voice or text in Spanish and can inspect a
+shared screen. The default speech output uses an online service. Piper works offline.
 
 ## What it does
 
@@ -21,8 +28,8 @@ code are in Spanish.
 
 ## Safety decisions
 
-- **Anything that changes the PC asks first.** Read-only PowerShell runs directly; everything
-  else (delete, move, install, kill processes, edit files, shut down) needs a "yes". No answer in a
+- **Review before execution.** PowerShell commands classified as read-only run directly.
+  Other commands and shutdown need confirmation. File edits ask by default. No answer in a
   minute counts as "no". The read-only classifier (`es_de_solo_lectura`) has the most tests,
   because a mistake there is invisible: it would run without asking.
 - **The window's local server listens only on 127.0.0.1** and requires a new random token on every
